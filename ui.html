@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScouterPro — Product Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-base:        #F4F5F7;
+      --bg-surface:     #FFFFFF;
+      --bg-sidebar:     #FFFFFF;
+      --bg-hover:       #F0F1F5;
+      --bg-input:       #F8F9FB;
+
+      --primary:        #4F6EF7;
+      --primary-hover:  #3A58E0;
+      --primary-light:  #EEF1FF;
+
+      --text-primary:   #1A1D23;
+      --text-secondary: #5A6070;
+      --text-muted:     #9BA3B5;
+      --text-inverse:   #FFFFFF;
+
+      --border-light:   #ECEEF2;
+      --border-medium:  #D8DCE6;
+      --shadow-card:    0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+
+      --pastel-blue:         #DDE8FF; --pastel-blue-text:   #3B6FE8;
+      --pastel-green:        #D6F5E3; --pastel-green-text:  #1A8A4A;
+      --pastel-yellow:       #FFF3D6; --pastel-yellow-text: #B57B00;
+      --pastel-pink:         #FFE0EC; --pastel-pink-text:   #C0335A;
+      --pastel-purple:       #EDE0FF; --pastel-purple-text: #6B35C2;
+      --pastel-orange:       #FFE8D6; --pastel-orange-text: #B85C00;
+
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --sidebar-w: 220px;
+      --chat-w: 356px;
+      --sidebar-transition: 0.22s ease;
+      --chat-transition: 0.22s ease;
+    }
+
+    * { transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ────────────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      transition: width var(--sidebar-transition), opacity var(--sidebar-transition), min-width var(--sidebar-transition);
+      overflow: hidden;
+    }
+    .sidebar.collapsed {
+      width: 0;
+      min-width: 0;
+      opacity: 0;
+      border-right-width: 0;
+    }
+    .sidebar-logo {
+      padding: 20px 20px 18px;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+    .sidebar-logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-logo-name {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+    .sidebar-logo-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 3px;
+      padding-left: 1px;
+    }
+    .sidebar-nav { flex: 1; padding: 14px 10px; white-space: nowrap; }
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 8px 10px 4px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      user-select: none;
+      margin-bottom: 1px;
+    }
+    .nav-item:hover { background: var(--bg-hover); }
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; stroke-width: 1.5; }
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+    .user-row { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--pastel-blue);
+      color: var(--pastel-blue-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      flex-shrink: 0;
+    }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+    .user-role { font-size: 11px; color: var(--text-muted); }
+
+    /* ── Main wrapper ───────────────────────────── */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    /* ── Topbar ─────────────────────────────────── */
+    .topbar {
+      height: 56px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      padding: 0 20px 0 16px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .topbar-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-light);
+      flex-shrink: 0;
+    }
+    .product-search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 500px;
+    }
+    .input-wrapper { flex: 1; position: relative; }
+    .input-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+    .product-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-medium);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+    .product-input::placeholder { color: var(--text-muted); }
+    .product-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,110,247,0.1);
+      background: var(--bg-surface);
+    }
+    .btn-primary {
+      padding: 8px 18px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-ghost {
+      padding: 6px 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-medium);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: var(--bg-hover); }
+    .btn-icon {
+      width: 30px;
+      height: 30px;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-medium);
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-icon:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .btn-icon svg { width: 14px; height: 14px; }
+
+    /* ── View toggle ────────────────────────────── */
+    .view-toggle {
+      display: flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-medium);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .vt-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .vt-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .vt-btn.active {
+      background: var(--bg-surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .vt-btn:not(.active):hover { color: var(--text-primary); }
+
+    /* topbar spacer */
+    .topbar-spacer { flex: 1; }
+
+    /* ── Content area ───────────────────────────── */
+    .content-area {
+      flex: 1;
+      display: flex;
+      gap: 20px;
+      padding: 24px 28px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* ── Panels ─────────────────────────────────── */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 10px;
+    }
+    .panel-title {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .panel-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+    .panel-actions { display: flex; align-items: center; gap: 6px; }
+
+    /* ── Tree panel ─────────────────────────────── */
+    .tree-panel { flex: 1; min-width: 0; }
+    .tree-scroll {
+      flex: 1;
+      overflow: auto;
+      padding: 18px 22px 24px;
+    }
+
+    /* ── Tree nodes (list view) ─────────────────── */
+    .tree-node { margin-bottom: 1px; }
+    .node-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+    }
+    .node-row:hover { background: var(--bg-hover); }
+    .node-row.no-hover { cursor: default; }
+    .node-row.no-hover:hover { background: transparent; }
+
+    .toggle-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+    .toggle-icon svg { width: 13px; height: 13px; transition: transform 0.18s ease; }
+    .toggle-icon.collapsed svg { transform: rotate(-90deg); }
+    .node-spacer { width: 18px; flex-shrink: 0; }
+
+    .node-body { flex: 1; min-width: 0; }
+    .node-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .node-text { font-size: 13.5px; font-weight: 500; color: var(--text-primary); }
+    .node-detail { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; padding-left: 2px; font-style: italic; line-height: 1.5; }
+
+    .lv1 > .node-row > .node-body > .node-label > .node-text {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .lv2 > .node-row { padding: 7px 8px; }
+    .lv2 > .node-row > .node-body > .node-label > .node-text {
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .lv3-app > .node-row > .node-body > .node-label > .node-text {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+    .lv3 > .node-row > .node-body > .node-label > .node-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .lv4 > .node-row > .node-body > .node-label > .node-text {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .tree-children {
+      margin-left: 13px;
+      padding-left: 14px;
+      border-left: 1.5px solid var(--border-light);
+      overflow: hidden;
+    }
+    .tree-children.hidden { display: none; }
+
+    /* ── Chips ──────────────────────────────────── */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chip-blue   { background: var(--pastel-blue);   color: var(--pastel-blue-text); }
+    .chip-green  { background: var(--pastel-green);  color: var(--pastel-green-text); }
+    .chip-yellow { background: var(--pastel-yellow); color: var(--pastel-yellow-text); }
+    .chip-pink   { background: var(--pastel-pink);   color: var(--pastel-pink-text); }
+    .chip-purple { background: var(--pastel-purple); color: var(--pastel-purple-text); }
+    .chip-orange { background: var(--pastel-orange); color: var(--pastel-orange-text); }
+
+    .node-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Chart view ─────────────────────────────── */
+    .chart-scroll {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-base);
+      border-radius: 0 0 14px 14px;
+      cursor: grab;
+    }
+    .chart-scroll:active { cursor: grabbing; }
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    /* zoom controls */
+    .chart-zoom-controls {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 10;
+    }
+    .zoom-btn {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 16px;
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .zoom-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .zoom-btn svg { width: 13px; height: 13px; }
+    .zoom-level {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      user-select: none;
+    }
+    .chart-node-box {
+      rx: 10;
+      ry: 10;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.06));
+    }
+    .chart-node-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      fill: #1A1D23;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .chart-node-text.root-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .chart-node-text.seg-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .chart-node-text.char-text {
+      font-size: 10.5px;
+      fill: #5A6070;
+    }
+    .chart-node-text.share-text {
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .chart-edge {
+      fill: none;
+      stroke: #D8DCE6;
+      stroke-width: 1.5;
+    }
+    .chart-node-group { cursor: pointer; }
+    .chart-node-group:hover .chart-node-box { filter: drop-shadow(0 3px 10px rgba(79,110,247,0.18)); }
+
+    /* Tabular view */
+    .table-scroll {
+      flex: 1;
+      overflow: auto;
+      padding: 18px 22px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-table thead tr {
+      background: var(--bg-input);
+      border-bottom: 2px solid var(--border-medium);
+    }
+    .data-table th {
+      padding: 10px 14px;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-primary);
+      vertical-align: middle;
+      line-height: 1.55;
+    }
+    .data-table tbody tr:hover { background: var(--bg-hover); }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .td-segment { font-weight: 600; font-family: var(--font-heading); white-space: nowrap; }
+    .td-chars { font-size: 12px; color: var(--text-secondary); }
+    .td-chars span { display: block; margin-bottom: 2px; }
+    .td-chars span:last-child { margin-bottom: 0; }
+    /* Editable cells */
+    .cell-edit {
+      display: block;
+      outline: none;
+      border-radius: 5px;
+      padding: 3px 6px;
+      cursor: text;
+      min-width: 40px;
+      transition: background 0.1s, box-shadow 0.1s;
+    }
+    .cell-edit:focus {
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(79,110,247,0.2);
+    }
+    .cell-edit:hover:not(:focus) { background: var(--bg-hover); }
+    .cell-conf-select {
+      border: 1px solid var(--border-medium);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      cursor: pointer;
+      outline: none;
+    }
+    .cell-conf-select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79,110,247,0.15); }
+    .btn-row-delete {
+      width: 26px; height: 26px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .btn-row-delete:hover { color: var(--pastel-pink-text); border-color: var(--pastel-pink); background: var(--pastel-pink); }
+    /* Inline input/textarea for table cells */
+    .cell-input, .cell-textarea {
+      border: 1px solid transparent;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      width: 100%;
+      padding: 3px 6px;
+      border-radius: 5px;
+      box-sizing: border-box;
+      cursor: text;
+      transition: background 0.1s, border-color 0.1s, box-shadow 0.1s;
+    }
+    .cell-input:hover, .cell-textarea:hover { background: var(--bg-hover); border-color: var(--border-light); }
+    .cell-input:focus, .cell-textarea:focus {
+      background: var(--primary-light);
+      border-color: rgba(79,110,247,0.4);
+      box-shadow: 0 0 0 2px rgba(79,110,247,0.12);
+    }
+    .cell-textarea { resize: none; overflow: hidden; min-height: 28px; line-height: 1.5; }
+    /* Frozen header row */
+    .table-scroll { position: relative; }
+    .data-table thead { position: sticky; top: 0; z-index: 2; }
+    .data-table thead tr { box-shadow: 0 1px 0 var(--border-medium); }
+
+    /* ── Empty state ────────────────────────────── */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 48px 32px;
+      gap: 14px;
+    }
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--primary-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .empty-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .empty-sub { font-size: 13px; color: var(--text-muted); max-width: 260px; line-height: 1.65; }
+
+    /* ── Loading skeleton ───────────────────────── */
+    .skel {
+      background: linear-gradient(90deg, #f0f1f3 25%, #e6e8ec 50%, #f0f1f3 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 6px;
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position:  200% 0; }
+    }
+    .skel-loading {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .skel-row { display: flex; align-items: center; gap: 10px; }
+    .skel-dot  { width: 13px; height: 13px; flex-shrink: 0; border-radius: 50%; }
+    .skel-line { height: 13px; border-radius: 6px; }
+    .skel-chip { height: 19px; width: 46px; border-radius: 20px; }
+
+    /* ── Chat panel (fixed overlay) ─────────────── */
+    .chat-panel {
+      position: fixed;
+      bottom: 80px;
+      right: 24px;
+      width: 340px;
+      height: 480px;
+      z-index: 99;
+      display: none;
+    }
+    .chat-panel.chat-open {
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── Floating chat FAB ───────────────────────── */
+    .chat-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(79,110,247,0.35);
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .chat-fab:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 20px rgba(79,110,247,0.45);
+      transform: scale(1.06);
+    }
+    .chat-fab svg { width: 20px; height: 20px; }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg { display: flex; flex-direction: column; gap: 3px; }
+    .msg.user  { align-items: flex-end; }
+    .msg.bot   { align-items: flex-start; }
+    .bubble {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .msg.user .bubble {
+      background: var(--primary);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.bot .bubble {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-meta { font-size: 10.5px; color: var(--text-muted); }
+    .intent-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+    .tag-correction { background: var(--pastel-yellow); color: var(--pastel-yellow-text); }
+    .tag-followup   { background: var(--pastel-blue);   color: var(--pastel-blue-text); }
+    .tag-system     { background: var(--pastel-purple); color: var(--pastel-purple-text); }
+
+    .chat-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+    .chat-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 14px 3px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .chat-textarea {
+      flex: 1;
+      padding: 9px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-medium);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+      resize: none;
+      min-height: 38px;
+      max-height: 110px;
+      line-height: 1.45;
+    }
+    .chat-textarea::placeholder { color: var(--text-muted); }
+    .chat-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(79,110,247,0.1);
+      background: var(--bg-surface);
+    }
+    .btn-send {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-send:hover { background: var(--primary-hover); }
+
+    /* ── Chat close btn ─────────────────────────── */
+    .btn-chat-close {
+      border: none;
+      background: transparent;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .btn-chat-close:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    /* ── Animations ─────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card-animate { animation: fadeUp 0.3s ease both; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 0.75s linear infinite; }
+
+    /* ── Scrollbars ─────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 4px; }
+
+    /* ── Stage progress bar ─────────────────────── */
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-input);
+      flex-shrink: 0;
+      gap: 0;
+    }
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 5px 13px;
+      border-radius: 20px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .stage-pill.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(79,110,247,0.25);
+    }
+    .stage-pill.done {
+      color: var(--pastel-green-text);
+      font-weight: 600;
+    }
+    .stage-pill.done svg { stroke: var(--pastel-green-text); }
+    .stage-connector {
+      flex: 1;
+      height: 1px;
+      background: var(--border-medium);
+      min-width: 18px;
+      max-width: 40px;
+      transition: background 0.3s;
+    }
+    .stage-connector.done { background: var(--pastel-green-text); }
+
+    /* ── Approve bar ────────────────────────────── */
+    .approve-bar {
+      padding: 13px 18px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .approve-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .approve-hint strong { color: var(--text-secondary); }
+    .btn-approve {
+      padding: 9px 20px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(79,110,247,0.22);
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .btn-approve:hover { background: var(--primary-hover); box-shadow: 0 4px 14px rgba(79,110,247,0.3); }
+    .btn-approve:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+    /* ── Stage 1: Segment review list ───────────── */
+    .seg-review-list {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .seg-review-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .seg-review-item:hover {
+      border-color: var(--border-medium);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .seg-review-num {
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 18px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+    .seg-review-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+    .seg-review-input::placeholder { color: var(--text-muted); }
+    .seg-review-del {
+      width: 26px; height: 26px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 0.15s, color 0.15s, background 0.15s;
+      flex-shrink: 0;
+    }
+    .seg-review-item:hover .seg-review-del { opacity: 1; }
+    .seg-review-del:hover { color: var(--pastel-pink-text); background: var(--pastel-pink); }
+    .seg-review-add {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1.5px dashed var(--border-medium);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      transition: border-color 0.15s, color 0.15s;
+      font-family: var(--font-body);
+      text-align: left;
+    }
+    .seg-review-add:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ── Stage 2: Shares list ───────────────────── */
+    .shares-list {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .share-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      transition: border-color 0.15s;
+    }
+    .share-item:hover { border-color: var(--border-medium); }
+    .share-item-left { flex: 1; min-width: 0; }
+    .share-item-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+    }
+    .share-item-apps {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .share-item-app-pill {
+      background: var(--bg-hover);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: border-color 0.12s;
+    }
+    .share-item-app-pill:focus-within { border-color: var(--primary); }
+    .share-item-app-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      width: 100px;
+      min-width: 50px;
+    }
+    .share-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-medium);
+      border-radius: 8px;
+      background: var(--bg-input);
+      flex-shrink: 0;
+      width: 86px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .share-input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(79,110,247,0.12);
+      background: var(--bg-surface);
+    }
+    .share-pct-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: center;
+    }
+    .share-pct-label { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+    .shares-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 6px 4px 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .shares-total-val { font-family: var(--font-heading); font-weight: 700; font-size: 14px; }
+    .shares-total-val.ok  { color: var(--pastel-green-text); }
+    .shares-total-val.warn { color: var(--pastel-yellow-text); }
+    .btn-add-app {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 11px;
+      color: var(--primary);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      opacity: 0.75;
+      transition: opacity 0.12s;
+    }
+    .btn-add-app:hover { opacity: 1; }
+    .btn-del-app {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1;
+      padding: 0 1px;
+      transition: color 0.12s;
+    }
+    .btn-del-app:hover { color: var(--pastel-pink-text); }
+  </style>
+</head>
+<body>
+
+<!-- ── Sidebar ────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-mark">
+      <div class="logo-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <span class="sidebar-logo-name">ScouterPro</span>
+    </div>
+    <div class="sidebar-logo-sub">Product Intelligence</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Workspace</div>
+    <div class="nav-item active" onclick="activateNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      Analyze Product
+    </div>
+    <div class="nav-item" onclick="activateNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      Recent Products
+    </div>
+    <div class="nav-section-label" style="margin-top:6px">Output</div>
+    <div class="nav-item" onclick="activateNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+      </svg>
+      Export Report
+    </div>
+    <div class="nav-item" onclick="activateNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+      </svg>
+      API Access
+    </div>
+    <div class="nav-section-label" style="margin-top:6px">Account</div>
+    <div class="nav-item" onclick="activateNav(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/>
+      </svg>
+      Settings
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar">AC</div>
+      <div>
+        <div class="user-name">Aniket C.</div>
+        <div class="user-role">Analyst</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Main ──────────────────────────────────────────── -->
+<div class="main-wrapper">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <!-- Hide sidebar toggle -->
+    <button class="btn-icon" onclick="toggleSidebar()" title="Toggle sidebar" id="sidebarToggleBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <path d="M9 3v18"/>
+      </svg>
+    </button>
+
+    <div class="topbar-title">Product Intelligence</div>
+    <div class="topbar-divider"></div>
+
+    <form class="product-search-form" onsubmit="runAnalysis(event)">
+      <div class="input-wrapper">
+        <div class="input-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+        <input type="text" id="productInput" class="product-input"
+          placeholder="Enter product — e.g. Methylene Chloride, CS Flakes…"
+          autocomplete="off" />
+      </div>
+      <button type="submit" class="btn-primary" id="analyzeBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Analyze
+      </button>
+    </form>
+
+    <div class="topbar-spacer"></div>
+
+    <!-- View toggle -->
+    <div class="view-toggle" id="viewToggle" style="display:none">
+      <button class="vt-btn active" id="vtList" onclick="setView('list')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+        List
+      </button>
+      <button class="vt-btn" id="vtChart" onclick="setView('chart')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="2" width="6" height="4" rx="1"/>
+          <rect x="2" y="10" width="6" height="4" rx="1"/>
+          <rect x="16" y="10" width="6" height="4" rx="1"/>
+          <path d="M12 6v4M5 10V8l7-2 7 2v2"/>
+        </svg>
+        Chart
+      </button>
+      <button class="vt-btn" id="vtTable" onclick="setView('table')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M3 9h18M3 15h18M9 3v18"/>
+        </svg>
+        Table
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Content -->
+  <div class="content-area">
+
+    <!-- Tree / Chart / Table panel -->
+    <div class="panel tree-panel card-animate" style="animation-delay:0.05s">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title" id="treePanelTitle">Intelligence Tree</div>
+          <div class="panel-subtitle" id="treePanelSub">Enter a product name above to generate the analysis</div>
+        </div>
+        <div class="panel-actions" id="treeActions" style="display:none">
+          <!-- List-view controls -->
+          <span id="listControls" style="display:flex;gap:6px;align-items:center">
+            <button class="btn-ghost" onclick="toggleAll(true)">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+              Expand all
+            </button>
+            <button class="btn-ghost" onclick="toggleAll(false)">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="18 15 12 9 6 15"/>
+              </svg>
+              Collapse
+            </button>
+          </span>
+          <!-- Table-view controls -->
+          <span id="tableControls" style="display:none;gap:6px;align-items:center">
+            <button class="btn-ghost" onclick="addTableRow()">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Add Segment
+            </button>
+          </span>
+        </div>
+      </div>
+
+    <!-- Stage progress bar -->
+    <div class="stage-bar" id="stageBar" style="display:none">
+      <div class="stage-pill" id="sPill1">1 · Segments</div>
+      <div class="stage-connector" id="sConn1"></div>
+      <div class="stage-pill" id="sPill2">2 · Shares &amp; Apps</div>
+      <div class="stage-connector" id="sConn2"></div>
+      <div class="stage-pill" id="sPill3">3 · Details</div>
+    </div>
+
+      <!-- List view -->
+      <div class="tree-scroll" id="treeScroll">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-4"/>
+              <path d="M9 3h10a2 2 0 012 2v4M9 3v18"/>
+              <path d="M14 8h4m-4 4h4m-8 4h8"/>
+            </svg>
+          </div>
+          <div class="empty-title">No product analysed yet</div>
+          <div class="empty-sub">Type any industrial or chemical product name in the search bar, then click Analyze.</div>
+        </div>
+      </div>
+
+      <!-- Chart view (hidden by default) -->
+      <div class="chart-scroll" id="chartScroll" style="display:none">
+        <svg class="chart-svg" id="chartSvg">
+          <g id="chartGroup"></g>
+        </svg>
+        <div class="chart-zoom-controls">
+          <button class="zoom-btn" onclick="chartZoom(1.25)" title="Zoom in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <div class="zoom-level" id="zoomLevel">100%</div>
+          <button class="zoom-btn" onclick="chartZoom(0.8)" title="Zoom out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <button class="zoom-btn" onclick="chartFit()" title="Fit to screen" style="margin-top:2px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Table view (hidden by default) -->
+      <div class="table-scroll" id="tableScroll" style="display:none"></div>
+
+      <!-- Approve bar (stages 1 & 2 only) -->
+      <div class="approve-bar" id="approveBar" style="display:none">
+        <div class="approve-hint" id="approveHint">
+          Edit or add segments above, then approve to generate <strong>share estimates &amp; applications</strong>.
+        </div>
+        <button class="btn-approve" id="approveBtn" onclick="approveStage()">
+          Approve Segments
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+</div><!-- /main-wrapper -->
+
+<!-- ── Floating chat button ───────────────────────────── -->
+<button class="chat-fab" id="chatFab" onclick="toggleChatPanel()" title="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+  </svg>
+</button>
+
+<!-- ── Chat panel (fixed overlay) ────────────────────── -->
+<div class="panel chat-panel" id="chatPanel">
+  <div class="panel-header">
+    <div>
+      <div class="panel-title">Feedback &amp; Follow-up</div>
+      <div class="panel-subtitle">Correct values · Ask deeper questions</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="width:8px;height:8px;border-radius:50%;background:#1A8A4A;flex-shrink:0" title="System ready"></div>
+      <button class="btn-chat-close" onclick="toggleChatPanel()" title="Close chat">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">
+        <div class="bubble">
+          <span class="intent-tag tag-system">System</span><br>
+          Hello! Once you analyse a product, use this chat to correct data or ask follow-up questions about any part of the tree.
+        </div>
+        <div class="msg-meta">ScouterPro</div>
+      </div>
+    </div>
+    <div class="chat-hint">Enter to send · Shift+Enter for new line</div>
+    <div class="chat-footer">
+      <textarea id="chatInput" class="chat-textarea" rows="1"
+        placeholder="e.g. 'Pharma share should be ~40%' or 'What grades are used in paint stripping?'"
+        onkeydown="onChatKey(event)"></textarea>
+      <button class="btn-send" onclick="sendChat()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────────────
+const DEMO = {
+  product: "Methylene Chloride",
+  segments: [
+    {
+      name: "Paints & Coatings",
+      share: "30–40",
+      confidence: "high",
+      applications: [
+        {
+          name: "Manufacturing",
+          characteristics: [
+            { name: "Paint Stripping", detail: "As component of 'Paint Stripper formulation' breaks chemical bonds within the paint coating over 'Dwell Time'" },
+            { name: "Solvency Power", detail: "Dissolution of resins such as acrylics, polyurethanes, alkyds, epoxies and cellulose derivatives to develop homogenous mixture for smooth application of coating on substrate" },
+            { name: "Viscosity Control", detail: "Viscosity control of coating formulation for desired consistency to permit easy application of spraying, brushing or rolling" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "APIs (Pharma)",
+      share: null,
+      confidence: "medium",
+      applications: [
+        {
+          name: "Manufacturing",
+          characteristics: [
+            { name: "Selective Extraction", detail: "Non Polar solvent nature of Methylene Chloride allows extraction of lipophilic & hydrophobic compounds" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Flavours & Fragrances — Natural",
+      share: "10–20",
+      confidence: "high",
+      applications: [
+        {
+          name: "Manufacturing",
+          characteristics: [
+            { name: "Selective Extraction", detail: "Selective extraction of natural aromatic compounds from Plants, Flowers & Fruits" },
+            { name: "Purification & Concentration", detail: "Separation of waxes & non aromatic components" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Flavours & Fragrances — Synthetic",
+      share: null,
+      confidence: "high",
+      applications: [
+        {
+          name: "Manufacturing",
+          characteristics: [
+            { name: "Selective Extraction", detail: "Methylene chloride offers suitable medium, due to nonpolar nature & low boiling point, for reaction to form desired fragrance molecules" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Adhesives",
+      share: "10–15",
+      confidence: "high",
+      applications: [
+        {
+          name: "Manufacturing",
+          characteristics: [
+            { name: "Viscosity Modifier", detail: "Different viscosities are required for different bonding applications" },
+            { name: "Adhesion Performance Improver", detail: "Suitable blend with other solvents such as acetone, methanol or Toluene to achieve desired solvent properties in adhesive formulation for improved adhesion performance and dissolution of surface contaminants, oils or oxidation layers to allow for improved bonding between coating & substrate for long lasting coating" },
+            { name: "Fast Drying", detail: "Rapid evaporation post adhesive application accelerates bonding process & reduces drying time" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Construction",
+      share: null,
+      confidence: "medium",
+      applications: [
+        {
+          name: "Repairs & maintenance",
+          characteristics: [
+            { name: "Solvency Power", detail: "Dissolution of dried adhesive residues" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "PU Foams",
+      share: "20–30",
+      confidence: "high",
+      applications: [
+        {
+          name: "Manufacturing",
+          characteristics: [
+            { name: "Blowing Agent", detail: "Reaction with Polyols & Isocyanates release CO₂ which generates bubbles in the foam" },
+            { name: "Solvent", detail: "Solvent for additives used in foam production such as flame retardants, surfactants, stabilisers & colourants" },
+            { name: "Fast Drying", detail: "Rapid evaporation post foam production facilitates development of foam structure along with removal of residual solvents" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Aerosols",
+      share: "5–10",
+      confidence: "medium",
+      applications: [
+        {
+          name: "Manufacturing",
+          characteristics: [
+            { name: "Propellant", detail: "Dissolution & dispersion of active ingredients for consistent and uniform spray delivery possible due to low boiling point & high vapour pressure" }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Tea & Coffee",
+      share: "5–10",
+      confidence: "medium",
+      applications: [
+        {
+          name: "Manufacturing",
+          characteristics: [
+            { name: "Decaffeination", detail: "Selective dissolution of caffeine from tea leaves or coffee beans. Caffeine is further extracted from Methylene chloride solution through filtration or distillation" }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const SEG_CHIPS  = ['chip-blue','chip-purple','chip-green','chip-orange','chip-yellow','chip-pink'];
+const CONF_CHIPS = { high:'chip-green', medium:'chip-yellow', low:'chip-pink' };
+
+// Colours for chart boxes (fill, stroke, text)
+const CHART_COLORS = [
+  { fill:'#DDE8FF', stroke:'#3B6FE8', text:'#3B6FE8' },
+  { fill:'#EDE0FF', stroke:'#6B35C2', text:'#6B35C2' },
+  { fill:'#D6F5E3', stroke:'#1A8A4A', text:'#1A8A4A' },
+  { fill:'#FFE8D6', stroke:'#B85C00', text:'#B85C00' },
+  { fill:'#FFF3D6', stroke:'#B57B00', text:'#B57B00' },
+  { fill:'#FFE0EC', stroke:'#C0335A', text:'#C0335A' },
+  { fill:'#E0F7FF', stroke:'#0080A8', text:'#0080A8' },
+  { fill:'#E8FFE0', stroke:'#2E8B00', text:'#2E8B00' },
+];
+
+// ── State ─────────────────────────────────────────────
+let analyzing = false;
+let currentData = null;
+let currentView = 'list'; // 'list' | 'chart' | 'table'
+let sidebarOpen = true;
+let chatOpen = false;
+let currentStage = 0; // 0=empty, 1=segments, 2=shares+apps, 3=full details
+
+// ── Nav ───────────────────────────────────────────────
+function activateNav(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── Sidebar toggle ────────────────────────────────────
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  document.getElementById('sidebar').classList.toggle('collapsed', !sidebarOpen);
+}
+
+// ── Chat open/close ───────────────────────────────────
+function toggleChatPanel() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatPanel').classList.toggle('chat-open', chatOpen);
+}
+
+// ── View switching ────────────────────────────────────
+function setView(view) {
+  currentView = view;
+  document.getElementById('vtList').classList.toggle('active', view === 'list');
+  document.getElementById('vtChart').classList.toggle('active', view === 'chart');
+  document.getElementById('vtTable').classList.toggle('active', view === 'table');
+
+  document.getElementById('treeScroll').style.display   = view === 'list'  ? '' : 'none';
+  document.getElementById('chartScroll').style.display  = view === 'chart' ? '' : 'none';
+  document.getElementById('tableScroll').style.display  = view === 'table' ? '' : 'none';
+
+  document.getElementById('listControls').style.display  = view === 'list'  ? 'flex' : 'none';
+  document.getElementById('tableControls').style.display = view === 'table' ? 'flex' : 'none';
+
+  if (currentData) {
+    if (view === 'chart') renderChart(currentData);
+    else if (view === 'table') renderTable(currentData);
+    else if (view === 'list') renderList(currentData);
+  }
+}
+
+// ── Stage UI update ────────────────────────────────────
+function updateStageUI() {
+  const stageBar   = document.getElementById('stageBar');
+  const approveBar = document.getElementById('approveBar');
+  const approveHint = document.getElementById('approveHint');
+  const approveBtn = document.getElementById('approveBtn');
+
+  if (currentStage === 0) {
+    stageBar.style.display   = 'none';
+    approveBar.style.display = 'none';
+    return;
+  }
+  stageBar.style.display = 'flex';
+
+  ['sPill1','sPill2','sPill3'].forEach((id, idx) => {
+    const el = document.getElementById(id);
+    el.className = 'stage-pill';
+    if (idx + 1 < currentStage)       el.classList.add('done');
+    else if (idx + 1 === currentStage) el.classList.add('active');
+  });
+  ['sConn1','sConn2'].forEach((id, idx) => {
+    const el = document.getElementById(id);
+    el.className = 'stage-connector';
+    if (idx + 1 < currentStage) el.classList.add('done');
+  });
+
+  if (currentStage === 1) {
+    approveBar.style.display = 'flex';
+    approveHint.innerHTML = `Edit or add segments above, then approve to generate <strong>share estimates &amp; applications</strong>.`;
+    approveBtn.disabled = false;
+    approveBtn.innerHTML = `Approve Segments <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  } else if (currentStage === 2) {
+    approveBar.style.display = 'flex';
+    approveHint.innerHTML = `Review share estimates and applications, then approve to generate <strong>detailed characteristics</strong>.`;
+    approveBtn.disabled = false;
+    approveBtn.innerHTML = `Approve Shares &amp; Apps <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  } else {
+    approveBar.style.display = 'none';
+  }
+}
+
+// ── Stage 1: segments-only editable list ──────────────
+function renderStage1(data) {
+  document.getElementById('treePanelTitle').textContent = data.product;
+  document.getElementById('treePanelSub').textContent =
+    `${data.segments.length} segments identified · Review and edit before continuing`;
+  document.getElementById('treeActions').style.display = 'none';
+  document.getElementById('viewToggle').style.display  = 'none';
+
+  const scroll = document.getElementById('treeScroll');
+  scroll.style.display = '';
+  document.getElementById('chartScroll').style.display = 'none';
+  document.getElementById('tableScroll').style.display = 'none';
+
+  const list = mkEl('div', 'seg-review-list');
+
+  data.segments.forEach((seg, i) => {
+    const item = mkEl('div', 'seg-review-item');
+
+    const num = mkEl('div', 'seg-review-num');
+    num.textContent = i + 1;
+
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'seg-review-input';
+    inp.value = seg.name;
+    inp.placeholder = 'Segment name…';
+    inp.addEventListener('change', () => { seg.name = inp.value.trim() || seg.name; });
+
+    const del = mkEl('button', 'seg-review-del');
+    del.title = 'Remove segment';
+    del.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    del.onclick = () => {
+      data.segments.splice(i, 1);
+      renderStage1(data);
+    };
+
+    item.appendChild(num);
+    item.appendChild(inp);
+    item.appendChild(del);
+    list.appendChild(item);
+  });
+
+  const addBtn = mkEl('button', 'seg-review-add');
+  addBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add segment`;
+  addBtn.onclick = () => {
+    data.segments.push({ name: 'New Segment', share: null, confidence: 'medium',
+      applications: [{ name: 'Manufacturing', characteristics: [{ name: 'New Characteristic', detail: '' }] }] });
+    renderStage1(data);
+  };
+  list.appendChild(addBtn);
+
+  scroll.innerHTML = '';
+  scroll.appendChild(list);
+}
+
+// ── Stage 2: shares + applications ────────────────────
+function renderStage2(data) {
+  document.getElementById('treePanelTitle').textContent = data.product;
+  document.getElementById('treePanelSub').textContent =
+    `${data.segments.length} segments · Edit share estimates & applications`;
+  document.getElementById('treeActions').style.display = 'none';
+  document.getElementById('viewToggle').style.display  = 'none';
+
+  const scroll = document.getElementById('treeScroll');
+  scroll.style.display = '';
+  document.getElementById('chartScroll').style.display = 'none';
+  document.getElementById('tableScroll').style.display = 'none';
+
+  const SEG_ACCENTS = ['#4F6EF7','#6B35C2','#1A8A4A','#B85C00','#B57B00','#C0335A','#0080A8','#2E8B00'];
+
+  const list = mkEl('div', 'shares-list');
+
+  const calcTotal = () => {
+    let t = 0;
+    data.segments.forEach(s => {
+      if (s.share) {
+        const m = String(s.share).match(/(\d+(?:\.\d+)?)(?:[–\-](\d+(?:\.\d+)?))?/);
+        if (m) t += m[2] ? (parseFloat(m[1]) + parseFloat(m[2])) / 2 : parseFloat(m[1]);
+      }
+    });
+    return Math.round(t);
+  };
+
+  data.segments.forEach((seg, i) => {
+    const color = SEG_ACCENTS[i % SEG_ACCENTS.length];
+    const item = mkEl('div', 'share-item');
+    item.style.borderLeft = `3px solid ${color}`;
+
+    const left = mkEl('div', 'share-item-left');
+
+    const nameEl = mkEl('div', 'share-item-name');
+    nameEl.textContent = seg.name;
+    left.appendChild(nameEl);
+
+    // Applications row
+    const appsRow = mkEl('div', 'share-item-apps');
+    const rebuildApps = () => {
+      appsRow.innerHTML = '';
+      seg.applications.forEach((app, ai) => {
+        const pill = mkEl('div', 'share-item-app-pill');
+        const appInp = document.createElement('input');
+        appInp.className = 'share-item-app-input';
+        appInp.value = app.name;
+        appInp.style.width = Math.max(50, app.name.length * 7) + 'px';
+        appInp.addEventListener('input', () => {
+          appInp.style.width = Math.max(50, appInp.value.length * 7) + 'px';
+        });
+        appInp.addEventListener('change', () => { app.name = appInp.value.trim() || app.name; });
+        pill.appendChild(appInp);
+
+        if (seg.applications.length > 1) {
+          const delApp = mkEl('button', 'btn-del-app');
+          delApp.textContent = '×';
+          delApp.title = 'Remove application';
+          delApp.onclick = () => { seg.applications.splice(ai, 1); rebuildApps(); };
+          pill.appendChild(delApp);
+        }
+        appsRow.appendChild(pill);
+      });
+
+      const addApp = mkEl('button', 'btn-add-app');
+      addApp.textContent = '+ App';
+      addApp.onclick = () => {
+        seg.applications.push({ name: 'New Application', characteristics: [{ name: 'New Characteristic', detail: '' }] });
+        rebuildApps();
+      };
+      appsRow.appendChild(addApp);
+    };
+    rebuildApps();
+    left.appendChild(appsRow);
+    item.appendChild(left);
+
+    // Share % input
+    const shareWrap = mkEl('div', 'share-input-wrap');
+    const shareInp = document.createElement('input');
+    shareInp.className = 'share-pct-input';
+    shareInp.type = 'text';
+    shareInp.value = seg.share || '';
+    shareInp.placeholder = '—';
+    shareInp.addEventListener('change', () => {
+      seg.share = shareInp.value.trim() || null;
+      const tv = document.getElementById('sharesTotalVal');
+      if (tv) {
+        const t = calcTotal();
+        tv.textContent = t + '%';
+        tv.className = 'shares-total-val ' + (Math.abs(t - 100) <= 15 ? 'ok' : 'warn');
+      }
+    });
+    const pctLbl = mkEl('span', 'share-pct-label');
+    pctLbl.textContent = '%';
+    shareWrap.appendChild(shareInp);
+    shareWrap.appendChild(pctLbl);
+    item.appendChild(shareWrap);
+
+    list.appendChild(item);
+  });
+
+  // Total row
+  const totalRow = mkEl('div', 'shares-total-row');
+  const t0 = calcTotal();
+  totalRow.innerHTML = `<span style="color:var(--text-muted)">Estimated total:</span>
+    <span class="shares-total-val ${Math.abs(t0-100)<=15?'ok':'warn'}" id="sharesTotalVal">${t0}%</span>`;
+  list.appendChild(totalRow);
+
+  scroll.innerHTML = '';
+  scroll.appendChild(list);
+}
+
+// ── Approve stage ──────────────────────────────────────
+function approveStage() {
+  const btn = document.getElementById('approveBtn');
+  btn.disabled = true;
+  btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Generating…`;
+
+  const scroll = document.getElementById('treeScroll');
+  scroll.innerHTML = buildSkeleton();
+
+  if (currentStage === 1) {
+    setTimeout(() => {
+      currentStage = 2;
+      updateStageUI();
+      renderStage2(currentData);
+      addBotMsg(`<span class="intent-tag tag-system">Stage 2</span><br>Share estimates and applications generated for <strong>${currentData.segments.length} segments</strong>. Review and adjust, then approve to generate detailed characteristics.`, 'system');
+    }, 1500);
+
+  } else if (currentStage === 2) {
+    setTimeout(() => {
+      currentStage = 3;
+      updateStageUI();
+      renderList(currentData);
+      document.getElementById('viewToggle').style.display = 'flex';
+      document.getElementById('treeActions').style.display = 'flex';
+      addBotMsg(`<span class="intent-tag tag-system">Stage 3</span><br>Intelligence tree complete for <strong>${esc(currentData.product)}</strong>. All characteristics and details are now visible. Use the view toggle to switch between List, Chart and Table views.`, 'system');
+    }, 1800);
+  }
+}
+
+// ── Analysis ──────────────────────────────────────────
+function runAnalysis(e) {
+  e.preventDefault();
+  const val = document.getElementById('productInput').value.trim();
+  if (!val || analyzing) return;
+  analyzing = true;
+
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Analyzing…`;
+
+  const scroll = document.getElementById('treeScroll');
+  scroll.innerHTML = buildSkeleton();
+  scroll.style.display = '';
+  document.getElementById('chartScroll').style.display = 'none';
+  document.getElementById('tableScroll').style.display = 'none';
+  document.getElementById('treeActions').style.display = 'none';
+  document.getElementById('viewToggle').style.display  = 'none';
+  document.getElementById('stageBar').style.display    = 'none';
+  document.getElementById('approveBar').style.display  = 'none';
+
+  setTimeout(() => {
+    const data = val.toLowerCase().includes('methylene') ? DEMO : { ...DEMO, product: val };
+    currentData = data;
+    currentStage = 1;
+    updateStageUI();
+    renderStage1(data);
+
+    btn.disabled = false;
+    btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Analyze`;
+    analyzing = false;
+    addBotMsg(`<span class="intent-tag tag-system">Stage 1</span><br>Identified <strong>${data.segments.length} market segments</strong> for <strong>${esc(val)}</strong>. Review and edit the list, then approve to generate share estimates.`, 'system');
+  }, 2000);
+}
+
+// ── List view render ───────────────────────────────────
+function renderList(data) {
+  document.getElementById('treePanelTitle').textContent = data.product;
+  document.getElementById('treePanelSub').textContent =
+    `${data.segments.length} industry segments · Directional estimates · LLM + web synthesis`;
+  document.getElementById('treeActions').style.display = 'flex';
+
+  const scroll = document.getElementById('treeScroll');
+  scroll.innerHTML = '';
+
+  const root = mkEl('div', 'tree-node lv1');
+  root.appendChild(mkRootRow(data.product, data.segments.length));
+  const rootChildren = mkEl('div', 'tree-children');
+  data.segments.forEach((seg, i) => rootChildren.appendChild(mkSegmentNode(seg, i)));
+  root.appendChild(rootChildren);
+  scroll.appendChild(root);
+}
+
+function mkRootRow(name, segCount) {
+  const row = mkEl('div', 'node-row');
+  const toggle = mkToggle();
+  const body = mkEl('div', 'node-body');
+  const label = mkEl('div', 'node-label');
+  label.innerHTML = `
+    <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    <span class="node-text">${esc(name)}</span>
+    <span class="chip chip-blue">Root</span>
+    <span style="font-size:11px;color:var(--text-muted)">${segCount} segments</span>`;
+  body.appendChild(label);
+  row.appendChild(toggle);
+  row.appendChild(body);
+  const children = () => row.parentElement.querySelector('.tree-children');
+  row.addEventListener('click', () => onToggle(toggle, children()));
+  return row;
+}
+
+function mkSegmentNode(seg, idx) {
+  const wrap = mkEl('div', 'tree-node lv2');
+  const row  = mkEl('div', 'node-row');
+  const toggle = mkToggle();
+  const body = mkEl('div', 'node-body');
+  const label = mkEl('div', 'node-label');
+  const chipClass = SEG_CHIPS[idx % SEG_CHIPS.length];
+  const confChip  = CONF_CHIPS[seg.confidence] || 'chip-yellow';
+  const shareChip = seg.share != null
+    ? `<span class="chip ${chipClass}">${seg.share}%</span>`
+    : `<span class="chip chip-yellow" style="font-size:10px">share TBD</span>`;
+  label.innerHTML = `
+    <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span class="node-text">${esc(seg.name)}</span>
+    ${shareChip}
+    <span class="chip ${confChip}" style="font-size:10px;opacity:.8">${seg.confidence}</span>`;
+  body.appendChild(label);
+  row.appendChild(toggle);
+  row.appendChild(body);
+  wrap.appendChild(row);
+  const children = mkEl('div', 'tree-children');
+  seg.applications.forEach(app => children.appendChild(mkAppGroupNode(app)));
+  wrap.appendChild(children);
+  row.addEventListener('click', () => onToggle(toggle, children));
+  return wrap;
+}
+
+function mkAppGroupNode(app) {
+  const wrap = mkEl('div', 'tree-node lv3-app');
+  const row  = mkEl('div', 'node-row');
+  const toggle = mkToggle();
+  const body = mkEl('div', 'node-body');
+  const label = mkEl('div', 'node-label');
+  label.innerHTML = `
+    <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="var(--pastel-blue-text)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span class="node-text">Application</span>`;
+  const detail = mkEl('div', 'node-detail');
+  detail.textContent = app.name;
+  detail.style.paddingLeft = '22px';
+  body.appendChild(label);
+  body.appendChild(detail);
+  row.appendChild(toggle);
+  row.appendChild(body);
+  wrap.appendChild(row);
+  const children = mkEl('div', 'tree-children');
+  app.characteristics.forEach(ch => children.appendChild(mkCharNode(ch)));
+  wrap.appendChild(children);
+  row.addEventListener('click', () => onToggle(toggle, children));
+  return wrap;
+}
+
+function mkCharNode(ch) {
+  const wrap = mkEl('div', 'tree-node lv3');
+  const row  = mkEl('div', 'node-row');
+  const toggle = mkToggle();
+  const body = mkEl('div', 'node-body');
+  const label = mkEl('div', 'node-label');
+  label.innerHTML = `
+    <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="var(--pastel-purple-text)" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span class="node-text">${esc(ch.name)}</span>`;
+  body.appendChild(label);
+  row.appendChild(toggle);
+  row.appendChild(body);
+  wrap.appendChild(row);
+  const children = mkEl('div', 'tree-children');
+  children.appendChild(mkDetailNode(ch.detail));
+  wrap.appendChild(children);
+  row.addEventListener('click', () => onToggle(toggle, children));
+  return wrap;
+}
+
+function mkDetailNode(text) {
+  const wrap = mkEl('div', 'tree-node lv4');
+  const row  = mkEl('div', 'node-row no-hover');
+  const spacer = mkEl('div', 'node-spacer');
+  const body = mkEl('div', 'node-body');
+  const label = mkEl('div', 'node-label');
+  const span = mkEl('span', 'node-text');
+  span.textContent = text;
+  label.appendChild(span);
+  body.appendChild(label);
+  row.appendChild(spacer);
+  row.appendChild(body);
+  wrap.appendChild(row);
+  return wrap;
+}
+
+// ── Toggle helpers ─────────────────────────────────────
+function mkToggle() {
+  const d = mkEl('div', 'toggle-icon');
+  d.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>`;
+  return d;
+}
+function onToggle(toggleEl, childrenEl) {
+  const isCollapsed = childrenEl.classList.toggle('hidden');
+  toggleEl.classList.toggle('collapsed', isCollapsed);
+}
+function toggleAll(expand) {
+  document.querySelectorAll('.tree-children').forEach(el => el.classList.toggle('hidden', !expand));
+  document.querySelectorAll('.toggle-icon').forEach(el => el.classList.toggle('collapsed', !expand));
+}
+
+// ── Chart view ─────────────────────────────────────────
+const BOX_W = 148;
+const BOX_H = 56;
+const H_GAP = 22;  // horizontal gap between sibling boxes
+const V_GAP = 70;  // vertical gap between levels
+const CHAR_BOX_W = 130;
+const CHAR_BOX_H = 46;
+
+// Wrap text into lines that fit within maxWidth (approx char count)
+function wrapText(text, maxChars) {
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    if ((line + (line ? ' ' : '') + w).length > maxChars) {
+      if (line) lines.push(line);
+      line = w;
+    } else {
+      line = line ? line + ' ' + w : w;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+// ── Chart pan/zoom state ──────────────────────────────
+let chartScale = 1;
+let chartTx = 0, chartTy = 0;
+let chartContentW = 0, chartContentH = 0;
+let isPanning = false, panStartX = 0, panStartY = 0, panStartTx = 0, panStartTy = 0;
+
+function applyChartTransform() {
+  const g = document.getElementById('chartGroup');
+  if (g) g.setAttribute('transform', `translate(${chartTx},${chartTy}) scale(${chartScale})`);
+  const lbl = document.getElementById('zoomLevel');
+  if (lbl) lbl.textContent = Math.round(chartScale * 100) + '%';
+}
+
+function chartZoom(factor, cx, cy) {
+  const container = document.getElementById('chartScroll');
+  if (!container) return;
+  const rect = container.getBoundingClientRect();
+  const pivotX = (cx !== undefined ? cx : rect.width / 2);
+  const pivotY = (cy !== undefined ? cy : rect.height / 2);
+  const newScale = Math.min(3, Math.max(0.2, chartScale * factor));
+  chartTx = pivotX - (pivotX - chartTx) * (newScale / chartScale);
+  chartTy = pivotY - (pivotY - chartTy) * (newScale / chartScale);
+  chartScale = newScale;
+  applyChartTransform();
+}
+
+function chartFit() {
+  const container = document.getElementById('chartScroll');
+  if (!container || !chartContentW) return;
+  const cw = container.clientWidth, ch = container.clientHeight;
+  const padding = 40;
+  chartScale = Math.min((cw - padding * 2) / chartContentW, (ch - padding * 2) / chartContentH, 1);
+  chartTx = (cw - chartContentW * chartScale) / 2;
+  chartTy = (ch - chartContentH * chartScale) / 2;
+  applyChartTransform();
+}
+
+function initChartInteraction() {
+  const container = document.getElementById('chartScroll');
+  if (!container) return;
+
+  // Mouse wheel zoom
+  container.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = container.getBoundingClientRect();
+    chartZoom(e.deltaY < 0 ? 1.1 : 0.9, e.clientX - rect.left, e.clientY - rect.top);
+  }, { passive: false });
+
+  // Drag to pan
+  container.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    isPanning = true;
+    panStartX = e.clientX; panStartY = e.clientY;
+    panStartTx = chartTx; panStartTy = chartTy;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!isPanning) return;
+    chartTx = panStartTx + (e.clientX - panStartX);
+    chartTy = panStartTy + (e.clientY - panStartY);
+    applyChartTransform();
+  });
+  window.addEventListener('mouseup', () => { isPanning = false; });
+
+  // Touch pan
+  let lastTouchDist = null;
+  container.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      isPanning = true;
+      panStartX = e.touches[0].clientX; panStartY = e.touches[0].clientY;
+      panStartTx = chartTx; panStartTy = chartTy;
+    }
+  }, { passive: true });
+  container.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 1 && isPanning) {
+      chartTx = panStartTx + (e.touches[0].clientX - panStartX);
+      chartTy = panStartTy + (e.touches[0].clientY - panStartY);
+      applyChartTransform();
+    } else if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      if (lastTouchDist) chartZoom(dist / lastTouchDist);
+      lastTouchDist = dist;
+    }
+  }, { passive: true });
+  container.addEventListener('touchend', () => { isPanning = false; lastTouchDist = null; });
+}
+
+function renderChart(data) {
+  const group = document.getElementById('chartGroup');
+  if (!group) return;
+  group.innerHTML = '';
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const segs = data.segments;
+
+  // Helper: draw rounded rect
+  function makeRect(x, y, w, h, fill, stroke) {
+    const rect = document.createElementNS(svgNS, 'rect');
+    rect.setAttribute('x', x); rect.setAttribute('y', y);
+    rect.setAttribute('width', w); rect.setAttribute('height', h);
+    rect.setAttribute('rx', 10); rect.setAttribute('ry', 10);
+    rect.setAttribute('fill', fill);
+    rect.setAttribute('stroke', stroke);
+    rect.setAttribute('stroke-width', '1.5');
+    return rect;
+  }
+
+  // Helper: bezier edge parent-bottom → child-top
+  function makeEdge(px, py, cx, cy) {
+    const path = document.createElementNS(svgNS, 'path');
+    const my = (py + cy) / 2;
+    path.setAttribute('d', `M${px},${py} C${px},${my} ${cx},${my} ${cx},${cy}`);
+    path.classList.add('chart-edge');
+    return path;
+  }
+
+  // Helper: multiline SVG text
+  function makeText(lines, cx, cy, cls, color) {
+    const g = document.createElementNS(svgNS, 'g');
+    const lineH = 14;
+    const startY = cy - ((lines.length - 1) * lineH) / 2;
+    lines.forEach((line, i) => {
+      const t = document.createElementNS(svgNS, 'text');
+      t.setAttribute('x', cx);
+      t.setAttribute('y', startY + i * lineH);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('dominant-baseline', 'central');
+      t.setAttribute('font-family', "'DM Sans', sans-serif");
+      t.setAttribute('fill', color || '#1A1D23');
+      t.textContent = line;
+      cls.split(' ').forEach(c => c && t.classList.add(c));
+      g.appendChild(t);
+    });
+    return g;
+  }
+
+  // Layout
+  const PAD = 40;
+  let runningX = PAD;
+  const charPositions = [];
+
+  for (let si = 0; si < segs.length; si++) {
+    const chars = segs[si].applications.flatMap(a => a.characteristics);
+    const segCharPositions = [];
+    for (let ci = 0; ci < chars.length; ci++) {
+      segCharPositions.push({ cx: runningX + CHAR_BOX_W / 2 });
+      runningX += CHAR_BOX_W + H_GAP;
+    }
+    charPositions.push(segCharPositions);
+    if (si < segs.length - 1) runningX += H_GAP * 1.5;
+  }
+  const totalW = runningX - H_GAP + PAD;
+
+  const rootY = PAD;
+  const segLevel_y = rootY + BOX_H + V_GAP;
+  const charLevel_y = segLevel_y + BOX_H + V_GAP;
+  const totalH = charLevel_y + CHAR_BOX_H + PAD;
+
+  const rootCX = totalW / 2;
+
+  // Store content size for fit
+  chartContentW = totalW;
+  chartContentH = totalH;
+
+  // Root node
+  group.appendChild(makeRect(rootCX - BOX_W / 2, rootY, BOX_W, BOX_H, '#EEF1FF', '#4F6EF7'));
+  group.appendChild(makeText(wrapText(data.product, 18), rootCX, rootY + BOX_H / 2, 'chart-node-text root-text', '#3A58E0'));
+
+  // Segments + chars
+  for (let si = 0; si < segs.length; si++) {
+    const seg = segs[si];
+    const col = CHART_COLORS[si % CHART_COLORS.length];
+    const positions = charPositions[si];
+    const segCX = (positions[0].cx + positions[positions.length - 1].cx) / 2;
+    const segCY = segLevel_y + BOX_H / 2;
+    const chars = seg.applications.flatMap(a => a.characteristics);
+
+    group.appendChild(makeEdge(rootCX, rootY + BOX_H, segCX, segLevel_y));
+    group.appendChild(makeRect(segCX - BOX_W / 2, segLevel_y, BOX_W, BOX_H, col.fill, col.stroke));
+    const segLabel = seg.name + (seg.share ? ` ${seg.share}%` : '');
+    group.appendChild(makeText(wrapText(segLabel, 18), segCX, segCY, 'chart-node-text seg-text', col.text));
+
+    for (let ci = 0; ci < chars.length; ci++) {
+      const pos = positions[ci];
+      group.appendChild(makeEdge(segCX, segLevel_y + BOX_H, pos.cx, charLevel_y));
+      group.appendChild(makeRect(pos.cx - CHAR_BOX_W / 2, charLevel_y, CHAR_BOX_W, CHAR_BOX_H, col.fill, col.stroke + '80'));
+      group.appendChild(makeText(wrapText(chars[ci].name, 16), pos.cx, charLevel_y + CHAR_BOX_H / 2, 'chart-node-text char-text', col.text));
+    }
+  }
+
+  // Auto-fit after a tick so the container has its dimensions
+  requestAnimationFrame(() => {
+    chartScale = 1; chartTx = 0; chartTy = 0;
+    chartFit();
+    initChartInteraction();
+  });
+}
+
+// ── Table view ─────────────────────────────────────────
+function renderTable(data) {
+  const container = document.getElementById('tableScroll');
+  container.innerHTML = '';
+
+  const table = mkEl('table', 'data-table');
+  const thead = mkEl('thead', '');
+  thead.innerHTML = `<tr>
+    <th>Segment</th><th>Share (%)</th><th>Confidence</th>
+    <th>Application</th><th>Characteristic</th><th>Detail</th><th style="width:36px"></th>
+  </tr>`;
+  table.appendChild(thead);
+
+  const tbody = mkEl('tbody', '');
+  const SEG_BORDER = '2px solid var(--border-medium)';
+  const SEG_COLORS = [
+    '#4F6EF7','#6B35C2','#1A8A4A','#B85C00','#B57B00','#C0335A','#0080A8','#2E8B00','#B57B00'
+  ];
+
+  // Input helper
+  function ei(value, placeholder, onSave) {
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.className = 'cell-input';
+    inp.value = value || ''; inp.placeholder = placeholder || '';
+    inp.addEventListener('change', () => onSave(inp.value.trim()));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+    return inp;
+  }
+  // Textarea helper
+  function et(value, placeholder, onSave) {
+    const ta = document.createElement('textarea');
+    ta.className = 'cell-textarea'; ta.value = value || ''; ta.placeholder = placeholder || ''; ta.rows = 1;
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+    ta.addEventListener('input', grow);
+    ta.addEventListener('change', () => onSave(ta.value.trim()));
+    requestAnimationFrame(grow);
+    return ta;
+  }
+  // Delete button
+  function delBtn(title, onClick) {
+    const b = mkEl('button', 'btn-row-delete'); b.title = title;
+    b.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>`;
+    b.onclick = onClick; return b;
+  }
+  // Small ghost button
+  function addBtn(label, onClick) {
+    const b = mkEl('button', 'btn-ghost');
+    b.style.cssText = 'font-size:11px;padding:3px 8px;opacity:0.6;';
+    b.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> ${label}`;
+    b.onclick = onClick; return b;
+  }
+
+  data.segments.forEach((seg, si) => {
+    const accentColor = SEG_COLORS[si % SEG_COLORS.length];
+
+    // Total rows for this segment = sum over apps of (chars.length + 1 addchar row)
+    const totalRows = seg.applications.reduce((s, a) => s + a.characteristics.length + 1, 0);
+
+    let firstRowOfSeg = true;
+
+    seg.applications.forEach((app, ai) => {
+      const appRows = app.characteristics.length + 1; // chars + 1 add-char row
+
+      app.characteristics.forEach((ch, ci) => {
+        const tr = mkEl('tr', '');
+        const isLastChar = ci === app.characteristics.length - 1;
+        const isLastApp = ai === seg.applications.length - 1;
+        const isLastRow = isLastChar; // last char in this app before add-char row
+
+        if (firstRowOfSeg) {
+          firstRowOfSeg = false;
+          // Segment cell spans entire segment block
+          const segTd = mkEl('td', '');
+          segTd.rowSpan = totalRows;
+          segTd.style.cssText = `vertical-align:top;border-bottom:${SEG_BORDER};background:var(--bg-input);border-left:3px solid ${accentColor};padding:10px 10px;`;
+          const segName = ei(seg.name, 'Segment', v => { if (v) { seg.name = v; markDirty(); } });
+          segName.style.cssText = 'font-weight:600;font-family:var(--font-heading);font-size:13px;width:100%;';
+          segTd.appendChild(segName);
+
+          // Add Application button inside segment cell
+          const addAppBtn = mkEl('button', 'btn-ghost');
+          addAppBtn.style.cssText = 'font-size:10px;padding:2px 6px;opacity:0.55;margin-top:8px;display:block;width:100%;text-align:left;';
+          addAppBtn.innerHTML = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Application`;
+          addAppBtn.onclick = () => {
+            seg.applications.push({ name: 'New Application', characteristics: [{ name: 'New Characteristic', detail: '' }] });
+            renderTable(data); markDirty();
+          };
+          segTd.appendChild(addAppBtn);
+          tr.appendChild(segTd);
+
+          // Share cell
+          const shareTd = mkEl('td', '');
+          shareTd.rowSpan = totalRows;
+          shareTd.style.cssText = `vertical-align:top;border-bottom:${SEG_BORDER};padding-top:12px;`;
+          shareTd.appendChild(ei(seg.share || '', 'e.g. 10–20', v => { seg.share = v || null; markDirty(); }));
+          tr.appendChild(shareTd);
+
+          // Confidence cell
+          const confTd = mkEl('td', '');
+          confTd.rowSpan = totalRows;
+          confTd.style.cssText = `vertical-align:top;border-bottom:${SEG_BORDER};padding-top:12px;`;
+          const sel = document.createElement('select');
+          sel.className = 'cell-conf-select';
+          ['high','medium','low'].forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt; o.textContent = opt;
+            if (seg.confidence === opt) o.selected = true;
+            sel.appendChild(o);
+          });
+          sel.addEventListener('change', () => { seg.confidence = sel.value; markDirty(); });
+          confTd.appendChild(sel);
+          tr.appendChild(confTd);
+        }
+
+        if (ci === 0) {
+          // Application cell spans this app's rows (chars + 1 add-char row)
+          const appTd = mkEl('td', '');
+          appTd.rowSpan = appRows;
+          appTd.style.cssText = `vertical-align:top;${isLastApp ? 'border-bottom:' + SEG_BORDER : 'border-bottom:1px dashed var(--border-medium)'};padding-top:10px;font-size:12px;color:var(--text-secondary);`;
+          const appInp = ei(app.name, 'Application', v => { app.name = v; markDirty(); });
+          appInp.style.width = '100%';
+          appTd.appendChild(appInp);
+
+          // Delete application button (only if segment has >1 app)
+          if (seg.applications.length > 1) {
+            const d = delBtn('Delete application', () => {
+              seg.applications.splice(ai, 1);
+              renderTable(data); markDirty();
+            });
+            d.style.marginTop = '4px';
+            appTd.appendChild(d);
+          }
+          tr.appendChild(appTd);
+        }
+
+        // Characteristic name
+        const chNameTd = mkEl('td', '');
+        const chBorder = isLastChar && ai === seg.applications.length - 1 ? 'border-bottom:' + SEG_BORDER : isLastChar ? 'border-bottom:1px dashed var(--border-medium)' : '';
+        chNameTd.style.cssText = `font-size:13px;font-weight:500;${chBorder}`;
+        chNameTd.appendChild(ei(ch.name, 'Characteristic', v => { if (v) { ch.name = v; markDirty(); } }));
+        tr.appendChild(chNameTd);
+
+        // Detail
+        const chDetailTd = mkEl('td', '');
+        chDetailTd.style.cssText = `font-size:12px;color:var(--text-secondary);max-width:340px;${chBorder}`;
+        chDetailTd.appendChild(et(ch.detail, 'Enter detail…', v => { ch.detail = v; markDirty(); }));
+        tr.appendChild(chDetailTd);
+
+        // Delete char button
+        const actTd = mkEl('td', '');
+        actTd.style.cssText = chBorder;
+        const dBtn = delBtn(app.characteristics.length === 1 ? 'Delete application' : 'Delete characteristic', () => {
+          if (app.characteristics.length === 1) {
+            seg.applications.splice(ai, 1);
+            if (seg.applications.length === 0) data.segments.splice(si, 1);
+          } else {
+            app.characteristics.splice(ci, 1);
+          }
+          renderTable(data); markDirty();
+        });
+        actTd.appendChild(dBtn);
+        tr.appendChild(actTd);
+
+        tbody.appendChild(tr);
+      });
+
+      // Add Characteristic row for this application
+      const addCharTr = mkEl('tr', '');
+      const addCharTd = mkEl('td', '');
+      addCharTd.colSpan = 3;
+      const isLastApp = ai === seg.applications.length - 1;
+      addCharTd.style.cssText = `padding:3px 14px 8px;${isLastApp ? 'border-bottom:' + SEG_BORDER : 'border-bottom:1px dashed var(--border-medium)'}`;
+      addCharTd.appendChild(addBtn('Add Characteristic', () => {
+        app.characteristics.push({ name: 'New Characteristic', detail: '' });
+        renderTable(data); markDirty();
+      }));
+      addCharTr.appendChild(addCharTd);
+      tbody.appendChild(addCharTr);
+    });
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+}
+
+function addTableRow() {
+  if (!currentData) return;
+  currentData.segments.push({
+    name: 'New Segment',
+    share: null,
+    confidence: 'medium',
+    applications: [{ name: 'New Application', characteristics: [{ name: 'New Characteristic', detail: '' }] }]
+  });
+  renderTable(currentData);
+  markDirty();
+  const ts = document.getElementById('tableScroll');
+  ts.scrollTop = ts.scrollHeight;
+}
+
+// Mark that table edits need to propagate when user switches views
+let _tableDirty = false;
+function markDirty() { _tableDirty = true; }
+
+// ── Skeleton ──────────────────────────────────────────
+function buildSkeleton() {
+  const rows = [
+    { indent: 0, line: 160, hasChip: false },
+    { indent: 24, line: 200, hasChip: true },
+    { indent: 48, line: 260, hasChip: false },
+    { indent: 72, line: 220, hasChip: false },
+    { indent: 48, line: 240, hasChip: false },
+    { indent: 72, line: 200, hasChip: false },
+    { indent: 24, line: 190, hasChip: true },
+    { indent: 48, line: 270, hasChip: false },
+    { indent: 72, line: 210, hasChip: false },
+    { indent: 24, line: 210, hasChip: true },
+    { indent: 48, line: 250, hasChip: false },
+  ];
+  return `<div class="skel-loading">${rows.map(r => `
+    <div class="skel-row" style="margin-left:${r.indent}px">
+      <div class="skel skel-dot"></div>
+      <div class="skel skel-line" style="width:${r.line}px"></div>
+      ${r.hasChip ? '<div class="skel skel-chip"></div>' : ''}
+    </div>`).join('')}</div>`;
+}
+
+// ── Chat ──────────────────────────────────────────────
+function onChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+}
+function sendChat() {
+  const ta = document.getElementById('chatInput');
+  const text = ta.value.trim();
+  if (!text) return;
+  addUserMsg(esc(text));
+  ta.value = '';
+  ta.style.height = 'auto';
+  setTimeout(() => {
+    const isCorrection = /should|wrong|incorrect|higher|lower|more|less|change|update|fix|adjust|closer|about|around|~|not\s+\d/i.test(text);
+    if (isCorrection) {
+      addBotMsg(`<span class="intent-tag tag-correction">Correction detected</span><br>Understood. I'll re-run the relevant Segment Deep Dive Agent with your input as a strong prior and update only that tree node.`, 'correction');
+    } else {
+      addBotMsg(`<span class="intent-tag tag-followup">Follow-up</span><br>Good question. I'm routing this to the Conversation Agent with the relevant tree node as context.`, 'followup');
+    }
+  }, 800);
+}
+function addUserMsg(html) {
+  const msgs = document.getElementById('chatMessages');
+  const div = mkEl('div', 'msg user');
+  div.innerHTML = `<div class="bubble">${html}</div><div class="msg-meta">You</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function addBotMsg(html, type) {
+  const msgs = document.getElementById('chatMessages');
+  const div = mkEl('div', 'msg bot');
+  div.innerHTML = `<div class="bubble">${html}</div><div class="msg-meta">ScouterPro</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ── Utilities ─────────────────────────────────────────
+function mkEl(tag, cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  return el;
+}
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Auto-load DEMO on page open (starts at Stage 1) ───
+(function initDemo() {
+  currentData = DEMO;
+  document.getElementById('productInput').value = DEMO.product;
+  currentStage = 1;
+  updateStageUI();
+  renderStage1(DEMO);
+  addBotMsg(`<span class="intent-tag tag-system">Stage 1</span><br>Identified <strong>${DEMO.segments.length} market segments</strong> for <strong>${esc(DEMO.product)}</strong>. Review and edit the list, then approve to generate share estimates.`, 'system');
+})();
+</script>
+</body>
+</html>
