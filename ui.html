@@ -1163,6 +1163,233 @@
       transition: color 0.12s;
     }
     .btn-del-app:hover { color: var(--pastel-pink-text); }
+
+    /* ── Settings page ──────────────────────────────── */
+    .settings-area {
+      display: none;
+      flex: 1;
+      overflow: hidden;
+      padding: 24px 28px;
+      gap: 20px;
+    }
+    .settings-area.active { display: flex; }
+
+    .settings-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Left: prompt type nav */
+    .settings-nav {
+      width: 200px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 10px;
+      gap: 2px;
+    }
+    .settings-nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 6px 10px 4px;
+    }
+    .settings-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      user-select: none;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-body);
+    }
+    .settings-nav-item svg { width: 15px; height: 15px; flex-shrink: 0; stroke-width: 1.5; }
+    .settings-nav-item:hover { background: var(--bg-hover); }
+    .settings-nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .settings-nav-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 8px 0;
+    }
+
+    /* Right: editor area */
+    .settings-editor-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .settings-editor-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .settings-editor-title {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .settings-editor-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+    .settings-editor-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Category list (stage prompts) */
+    .settings-cat-list {
+      width: 170px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 12px 8px;
+      gap: 2px;
+    }
+    .settings-cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      user-select: none;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-body);
+    }
+    .settings-cat-item:hover { background: var(--bg-hover); }
+    .settings-cat-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .settings-cat-del {
+      width: 18px; height: 18px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-muted);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      flex-shrink: 0;
+      transition: opacity 0.12s, color 0.12s;
+    }
+    .settings-cat-item:hover .settings-cat-del { opacity: 1; }
+    .settings-cat-del:hover { color: var(--pastel-pink-text); }
+    .settings-cat-add {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1.5px dashed var(--border-medium);
+      background: transparent;
+      width: 100%;
+      font-family: var(--font-body);
+      margin-top: 4px;
+      transition: border-color 0.12s, color 0.12s;
+    }
+    .settings-cat-add:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Prompt textarea */
+    .settings-prompt-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .settings-prompt-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .prompt-textarea {
+      flex: 1;
+      width: 100%;
+      min-height: 260px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-medium);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-input);
+      outline: none;
+      resize: none;
+      line-height: 1.65;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .prompt-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,110,247,0.1);
+      background: var(--bg-surface);
+    }
+    .settings-save-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .settings-saved-badge {
+      font-size: 12px;
+      color: var(--pastel-green-text);
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+    .settings-saved-badge.show { display: flex; }
+    .settings-token-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
   </style>
 </head>
 <body>
@@ -1183,7 +1410,7 @@
 
   <nav class="sidebar-nav">
     <div class="nav-section-label">Workspace</div>
-    <div class="nav-item active" onclick="activateNav(this)">
+    <div class="nav-item active" id="navAnalyze" onclick="showPage('analyze',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
         <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
         <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
@@ -1210,6 +1437,14 @@
       API Access
     </div>
     <div class="nav-section-label" style="margin-top:6px">Account</div>
+    <div class="nav-item" id="navPrompts" onclick="showPage('prompts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+        <rect x="9" y="3" width="6" height="4" rx="1"/>
+        <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
+      </svg>
+      Prompt Settings
+    </div>
     <div class="nav-item" onclick="activateNav(this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
         <circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/>
@@ -1392,6 +1627,50 @@
     </div>
 
   </div><!-- /content-area -->
+
+  <!-- ── Prompt Settings page ────────────────────────── -->
+  <div class="settings-area" id="settingsArea">
+    <div class="settings-panel card-animate">
+
+      <!-- Left nav: prompt types -->
+      <div class="settings-nav">
+        <div class="settings-nav-label">Prompts</div>
+        <button class="settings-nav-item active" id="snMaster" onclick="selectPromptType('master')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Master Prompt
+        </button>
+        <div class="settings-nav-divider"></div>
+        <div class="settings-nav-label">Stage Prompts</div>
+        <button class="settings-nav-item" id="snSegment" onclick="selectPromptType('segment')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Segment Prompt
+        </button>
+        <button class="settings-nav-item" id="snShares" onclick="selectPromptType('shares')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/></svg>
+          Shares &amp; Apps Prompt
+        </button>
+        <button class="settings-nav-item" id="snDetails" onclick="selectPromptType('details')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Details Prompt
+        </button>
+      </div>
+
+      <!-- Right: editor -->
+      <div class="settings-editor-wrap">
+        <div class="settings-editor-header">
+          <div>
+            <div class="settings-editor-title" id="settingsEditorTitle">Master Prompt</div>
+            <div class="settings-editor-desc" id="settingsEditorDesc">Applied to every analysis as the global system instruction. Sets tone, output format, and analysis depth.</div>
+          </div>
+        </div>
+        <div class="settings-editor-body" id="settingsEditorBody">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /settings-area -->
+
 </div><!-- /main-wrapper -->
 
 <!-- ── Floating chat button ───────────────────────────── -->
@@ -1589,6 +1868,66 @@ const CHART_COLORS = [
   { fill:'#E8FFE0', stroke:'#2E8B00', text:'#2E8B00' },
 ];
 
+// ── Prompt data ────────────────────────────────────────
+const PROMPT_DEFAULTS = {
+  master: `You are an expert chemical product intelligence analyst with deep knowledge of industrial chemicals, their applications, and market dynamics.
+
+Your task is to analyse chemical products and identify their end-use market segments, estimate market shares, map applications, and describe key functional characteristics.
+
+Always reason from first principles: consider the chemical's physical and functional properties, regulatory context, and typical industry usage patterns. Cite confidence levels honestly.`,
+
+  segment: {
+    'Default': `Identify all major end-use market segments that consume this chemical product.
+
+For each segment, provide:
+- Segment name (concise industry label)
+- Confidence level (high / medium / low)
+- Brief rationale for inclusion
+
+Focus on segments with meaningful commercial volume. Order by estimated share, largest first.`,
+    'Solvents': `For solvent-grade chemicals, identify segments across paint & coatings, pharma extraction, adhesives, electronics cleaning, and industrial degreasing. Consider substitution risk from greener alternatives.`,
+    'Pharma APIs': `For pharmaceutical intermediates and APIs, identify segments by therapeutic area, manufacturing role (synthesis, extraction, crystallisation), and regulatory classification (Controlled, ICH Q3C Class).`,
+    'Agrochemicals': `For agrochemical products, segment by crop type, formulation role (active ingredient, adjuvant, carrier), and geography where applicable.`,
+  },
+
+  shares: {
+    'Default': `For each market segment identified, estimate the percentage share of total consumption.
+
+Guidelines:
+- Shares should reflect volume (metric tonnes) not value
+- Provide ranges where uncertainty is high (e.g. "10–20")
+- Shares should sum to approximately 100%
+- Note if a segment is growing or declining`,
+    'Solvents': `Estimate solvent consumption shares by segment. Factor in substitution trends (e.g. waterborne coatings reducing solvent demand in paints). Use range estimates for volatile segments.`,
+    'Pharma APIs': `Estimate consumption shares accounting for batch vs continuous manufacturing differences. Pharma typically uses smaller volumes at higher purity — weight accordingly.`,
+    'Agrochemicals': `Estimate shares by crop segment and seasonal demand patterns. Consider regional concentration (e.g. crop X dominant in Asia-Pacific).`,
+  },
+
+  details: {
+    'Default': `For each application within a segment, describe the key functional characteristics that make this chemical suitable.
+
+For each characteristic provide:
+- Characteristic name (concise technical label)
+- Detail (1–3 sentences explaining the mechanism or role)
+
+Be precise and technical. Avoid marketing language.`,
+    'Solvents': `Focus on solvency power (Hansen/Hildebrand parameters), evaporation rate (relative to n-butyl acetate), and regulatory profile (VOC, HAP status). Explain how these drive suitability for each application.`,
+    'Pharma APIs': `Focus on selectivity, residual solvent limits (ICH Q3C), compatibility with active pharmaceutical ingredients, and GMP implications.`,
+    'Agrochemicals': `Focus on formulation stability, compatibility with active ingredients, environmental fate (Kow, half-life), and regulatory status.`,
+  }
+};
+
+// Deep-clone defaults into working copy
+const PROMPTS = {
+  master: PROMPT_DEFAULTS.master,
+  segment: { ...PROMPT_DEFAULTS.segment },
+  shares:  { ...PROMPT_DEFAULTS.shares  },
+  details: { ...PROMPT_DEFAULTS.details },
+};
+
+let activePromptType = 'master';
+let activePromptCategory = 'Default';
+
 // ── State ─────────────────────────────────────────────
 let analyzing = false;
 let currentData = null;
@@ -1596,6 +1935,176 @@ let currentView = 'list'; // 'list' | 'chart' | 'table'
 let sidebarOpen = true;
 let chatOpen = false;
 let currentStage = 0; // 0=empty, 1=segments, 2=shares+apps, 3=full details
+let currentPage = 'analyze'; // 'analyze' | 'prompts'
+
+// ── Page switching ─────────────────────────────────────
+function showPage(page, navEl) {
+  currentPage = page;
+  activateNav(navEl);
+  const contentArea  = document.querySelector('.content-area');
+  const settingsArea = document.getElementById('settingsArea');
+  const topbarSearch = document.querySelector('.product-search-form');
+  const viewToggle   = document.getElementById('viewToggle');
+
+  if (page === 'analyze') {
+    contentArea.style.display  = '';
+    settingsArea.classList.remove('active');
+    topbarSearch.style.display = '';
+    if (currentStage === 3) viewToggle.style.display = 'flex';
+  } else if (page === 'prompts') {
+    contentArea.style.display  = 'none';
+    settingsArea.classList.add('active');
+    topbarSearch.style.display = 'none';
+    viewToggle.style.display   = 'none';
+    renderPromptEditor();
+  }
+}
+
+// ── Prompt Settings logic ──────────────────────────────
+function selectPromptType(type) {
+  activePromptType = type;
+  if (type !== 'master') activePromptCategory = 'Default';
+  ['snMaster','snSegment','snShares','snDetails'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  const idMap = { master:'snMaster', segment:'snSegment', shares:'snShares', details:'snDetails' };
+  document.getElementById(idMap[type]).classList.add('active');
+
+  const titles = {
+    master:  'Master Prompt',
+    segment: 'Segment Prompt',
+    shares:  'Shares & Apps Prompt',
+    details: 'Details Prompt',
+  };
+  const descs = {
+    master:  'Applied to every analysis as the global system instruction. Sets tone, output format, and analysis depth.',
+    segment: 'Instructs the AI on how to identify market segments. Varies per chemical category.',
+    shares:  'Instructs the AI on how to estimate share percentages and list applications. Varies per chemical category.',
+    details: 'Instructs the AI on how to generate characteristics and detail notes. Varies per chemical category.',
+  };
+  document.getElementById('settingsEditorTitle').textContent = titles[type];
+  document.getElementById('settingsEditorDesc').textContent  = descs[type];
+  renderPromptEditor();
+}
+
+function selectPromptCategory(cat) {
+  activePromptCategory = cat;
+  renderPromptEditor();
+}
+
+function renderPromptEditor() {
+  const body = document.getElementById('settingsEditorBody');
+  body.innerHTML = '';
+
+  if (activePromptType === 'master') {
+    // Single textarea, no category list
+    const wrap = mkEl('div', 'settings-prompt-area');
+    const lbl  = mkEl('div', 'settings-prompt-label');
+    lbl.textContent = 'System instruction';
+    const ta = document.createElement('textarea');
+    ta.className = 'prompt-textarea';
+    ta.value = PROMPTS.master;
+    ta.placeholder = 'Enter master system prompt…';
+    const saveRow = buildSaveRow(() => {
+      PROMPTS.master = ta.value;
+      showSavedBadge(saveRow);
+    });
+    const tokenDiv = saveRow.querySelector('.settings-token-count');
+    ta.addEventListener('input', () => {
+      tokenDiv.textContent = `~${Math.round(ta.value.split(/\s+/).filter(Boolean).length * 1.3)} tokens`;
+    });
+    tokenDiv.textContent = `~${Math.round(ta.value.split(/\s+/).filter(Boolean).length * 1.3)} tokens`;
+    wrap.appendChild(lbl);
+    wrap.appendChild(ta);
+    wrap.appendChild(saveRow);
+    body.appendChild(wrap);
+
+  } else {
+    // Category list + textarea
+    const bucket = PROMPTS[activePromptType];
+
+    // Category list panel
+    const catList = mkEl('div', 'settings-cat-list');
+    Object.keys(bucket).forEach(cat => {
+      const btn = mkEl('button', 'settings-cat-item' + (cat === activePromptCategory ? ' active' : ''));
+      const nameSpan = mkEl('span', '');
+      nameSpan.textContent = cat;
+      btn.appendChild(nameSpan);
+
+      if (cat !== 'Default') {
+        const delBtn = mkEl('button', 'settings-cat-del');
+        delBtn.title = 'Remove category';
+        delBtn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          delete bucket[cat];
+          if (activePromptCategory === cat) activePromptCategory = 'Default';
+          renderPromptEditor();
+        };
+        btn.appendChild(delBtn);
+      }
+      btn.onclick = () => { activePromptCategory = cat; renderPromptEditor(); };
+      catList.appendChild(btn);
+    });
+
+    // Add category button
+    const addBtn = mkEl('button', 'settings-cat-add');
+    addBtn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add category`;
+    addBtn.onclick = () => {
+      const name = prompt('Category name (e.g. "Solvents", "Pharma APIs"):');
+      if (!name || !name.trim()) return;
+      const key = name.trim();
+      if (!bucket[key]) bucket[key] = bucket['Default'] || '';
+      activePromptCategory = key;
+      renderPromptEditor();
+    };
+    catList.appendChild(addBtn);
+    body.appendChild(catList);
+
+    // Prompt textarea panel
+    const promptArea = mkEl('div', 'settings-prompt-area');
+    const lbl = mkEl('div', 'settings-prompt-label');
+    lbl.textContent = `Prompt for: ${activePromptCategory}`;
+    const ta = document.createElement('textarea');
+    ta.className = 'prompt-textarea';
+    ta.value = bucket[activePromptCategory] || '';
+    ta.placeholder = 'Enter prompt for this category…';
+    const saveRow = buildSaveRow(() => {
+      bucket[activePromptCategory] = ta.value;
+      showSavedBadge(saveRow);
+    });
+    const tokenDiv = saveRow.querySelector('.settings-token-count');
+    ta.addEventListener('input', () => {
+      tokenDiv.textContent = `~${Math.round(ta.value.split(/\s+/).filter(Boolean).length * 1.3)} tokens`;
+    });
+    tokenDiv.textContent = `~${Math.round(ta.value.split(/\s+/).filter(Boolean).length * 1.3)} tokens`;
+    promptArea.appendChild(lbl);
+    promptArea.appendChild(ta);
+    promptArea.appendChild(saveRow);
+    body.appendChild(promptArea);
+  }
+}
+
+function buildSaveRow(onSave) {
+  const row = mkEl('div', 'settings-save-row');
+  const btn = mkEl('button', 'btn-primary');
+  btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save`;
+  btn.style.padding = '7px 16px';
+  btn.onclick = onSave;
+  const badge = mkEl('div', 'settings-saved-badge');
+  badge.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Saved`;
+  const tokenDiv = mkEl('span', 'settings-token-count');
+  row.appendChild(btn);
+  row.appendChild(badge);
+  row.appendChild(tokenDiv);
+  return row;
+}
+
+function showSavedBadge(row) {
+  const badge = row.querySelector('.settings-saved-badge');
+  badge.classList.add('show');
+  setTimeout(() => badge.classList.remove('show'), 2000);
+}
 
 // ── Nav ───────────────────────────────────────────────
 function activateNav(el) {
@@ -2279,8 +2788,8 @@ function renderTable(data) {
   const table = mkEl('table', 'data-table');
   const thead = mkEl('thead', '');
   thead.innerHTML = `<tr>
-    <th>Segment</th><th>Share (%)</th><th>Confidence</th>
-    <th>Application</th><th>Characteristic</th><th>Detail</th><th style="width:36px"></th>
+    <th style="width:155px">Segment</th><th style="width:75px">Share (%)</th><th style="width:85px">Confidence</th>
+    <th style="width:105px">Application</th><th style="width:195px">Characteristic</th><th>Detail</th><th style="width:36px"></th>
   </tr>`;
   table.appendChild(thead);
 
